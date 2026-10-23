@@ -91,6 +91,21 @@ a:focus {
   color: #000000;
 }
 
+/* Post navigation */
+.post-nav a {
+  border-block-end-color: var(--color-primary-dark, #50fa7b);
+}
+
+.post-nav a:hover,
+.post-nav a:focus {
+  background-color: var(--color-primary-dark, #50fa7b);
+  color: #000000;
+}
+
+.post-nav-label {
+  color: var(--color-text-muted-dark, #dddddd);
+}
+
 .site-title a {
   color: var(--color-text-dark, #ffffff);
   text-decoration: none !important;

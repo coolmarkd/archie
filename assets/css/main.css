@@ -42,6 +42,8 @@
 }
 
 html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   color: var(--color-text, #232333);
   font-family: 'Roboto Mono', 'Courier New', monospace;
   font-size: var(--font-size-base, 15px);
@@ -544,6 +546,49 @@ article .title {
   background-color: var(--color-primary-hover, #b91c3c);
 }
 
+/* Post navigation */
+.post-nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block: 2rem;
+}
+
+.post-nav-item {
+  flex: 1 1 14rem;
+  max-width: 100%;
+}
+
+.post-nav-newer {
+  text-align: end;
+}
+
+.post-nav a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-block-end: 3px solid var(--color-primary, #dc143c);
+  border-radius: 3px;
+  transition: all 0.2s ease;
+}
+
+.post-nav a:hover,
+.post-nav a:focus {
+  color: #ffffff;
+  background-color: var(--color-primary-hover, #b91c3c);
+}
+
+.post-nav-label {
+  display: block;
+  font-size: 0.8em;
+  color: var(--color-text-muted, #737373);
+}
+
+.post-nav a:hover .post-nav-label,
+.post-nav a:focus .post-nav-label {
+  color: inherit;
+}
+
 /* Icons and media */
 svg {
   /* Fallback for older browsers */
@@ -616,67 +661,82 @@ svg {
 }
 
 /* Language-specific badges */
-.highlight pre code[class*="language-js"]::before,
-.highlight pre code[class="language-javascript"]::before {
+.highlight pre code[class*="language-js" i]::before,
+.highlight pre code[class="language-javascript" i]::before {
   content: "js";
   background: #f7df1e;
   color: #000000;
 }
 
-.highlight pre code[class*="language-ts"]::before {
+.highlight pre code[class*="language-ts" i]::before {
   content: "ts";
   background: #3178c6;
   color: #ffffff;
 }
 
-.highlight pre code[class*="language-py"]::before,
-.highlight pre code[class*="language-python"]::before {
+.highlight pre code[class*="language-py" i]::before,
+.highlight pre code[class*="language-python" i]::before {
   content: "python";
   background: #3776ab;
   color: #ffffff;
 }
 
-.highlight pre code[class*="language-go"]::before {
+.highlight pre code[class*="language-go" i]::before {
   content: "go";
   background: #00add8;
   color: #ffffff;
 }
 
-.highlight pre code[class*="language-css"]::before {
+.highlight pre code[class*="language-css" i]::before {
   content: "css";
   background: #1572b6;
   color: #ffffff;
 }
 
-.highlight pre code[class*="language-html"]::before {
+.highlight pre code[class*="language-html" i]::before {
   content: "html";
   background: #e34f26;
   color: #ffffff;
 }
 
-.highlight pre code[class*="language-json"]::before {
+.highlight pre code[class*="language-json" i]::before {
   content: "json";
   background: #000000;
   color: #ffffff;
 }
 
-.highlight pre code[class*="language-yml"]::before,
-.highlight pre code[class*="language-yaml"]::before {
+.highlight pre code[class*="language-yml" i]::before,
+.highlight pre code[class*="language-yaml" i]::before {
   content: "yaml";
   background: #cc1018;
   color: #ffffff;
 }
 
-.highlight pre code[class*="language-shell"]::before,
-.highlight pre code[class*="language-bash"]::before,
-.highlight pre code[class*="language-sh"]::before {
+.highlight pre code[class*="language-shell" i]::before,
+.highlight pre code[class*="language-bash" i]::before,
+.highlight pre code[class*="language-sh" i]::before {
   content: "shell";
   background: #4eaa25;
   color: #ffffff;
 }
 
-.highlight pre code[class*="language-md"]::before,
-.highlight pre code[class*="language-markdown"]::before {
+.highlight pre code[class*="language-powershell" i]::before,
+.highlight pre code[class*="language-ps1" i]::before,
+.highlight pre code[class*="language-posh" i]::before {
+  content: "powershell";
+  background: #00a4ef;
+  color: #ffffff;
+}
+
+/* Chroma's PowerShell lexer flags the `::` static member operator as an error
+   token, which monokai paints red on near-black via inline style. */
+.highlight pre code span[style*="background-color:#1e0010"] {
+  background-color: transparent !important;
+  color: inherit !important;
+}
+
+.highlight pre code[class*="language-md" i]::before,
+.highlight pre code[class*="language-markdown" i]::before {
   content: "markdown";
   background: #083fa1;
   color: #ffffff;

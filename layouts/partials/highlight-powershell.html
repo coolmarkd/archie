@@ -1,0 +1,13 @@
+{{- /*
+  Highlights a PowerShell code block and repairs tokens Chroma's PowerShell lexer splits apart:
+  dotted numbers such as IP addresses (192.168.82.10) and time spans (8.00:00:00) come out as
+  separate number, plain text and error-token spans. Expects the render hook context.
+*/ -}}
+{{- $html := (transform.HighlightCodeBlock .).Wrapped | string -}}
+{{- range seq 4 -}}
+  {{- /* number span followed by more ".digits": 192.168 + .82.10 */ -}}
+  {{- $html = replaceRE `(<span style="[^"]*">)(\d[\d.]*)</span>((?:\.\d+)+)` `${1}${2}${3}</span>` $html -}}
+  {{- /* number span, ":" error span, number span: 8.00 : 00 */ -}}
+  {{- $html = replaceRE `(<span style="[^"]*">)(\d[\d.:]*)</span><span style="[^"]*">:</span><span style="[^"]*">(\d[\d.]*)</span>` `${1}${2}:${3}</span>` $html -}}
+{{- end -}}
+{{- $html | safeHTML -}}

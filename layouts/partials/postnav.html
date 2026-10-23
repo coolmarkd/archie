@@ -1,0 +1,25 @@
+{{- /* Older/newer post links. Expects a Page as context (works from single.html and the postnav shortcode). */ -}}
+{{- if and .IsPage (ne .Type "page") (ne .Params.hidden true) -}}
+{{- $newer := .NextInSection -}}
+{{- $older := .PrevInSection -}}
+{{- if or $newer $older -}}
+<nav class="post-nav" aria-label="Post navigation">
+  <span class="post-nav-item post-nav-older">
+    {{- with $older -}}
+    <a href="{{ .RelPermalink }}" rel="prev">
+      <span class="post-nav-label">← Older</span>
+      <span class="post-nav-title">{{ .Title }}</span>
+    </a>
+    {{- end -}}
+  </span>
+  <span class="post-nav-item post-nav-newer">
+    {{- with $newer -}}
+    <a href="{{ .RelPermalink }}" rel="next">
+      <span class="post-nav-label">Newer →</span>
+      <span class="post-nav-title">{{ .Title }}</span>
+    </a>
+    {{- end -}}
+  </span>
+</nav>
+{{- end -}}
+{{- end -}}

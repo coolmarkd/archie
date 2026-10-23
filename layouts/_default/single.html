@@ -40,6 +40,9 @@
       {{ end }}
     </div>
 
+    <!-- Previous / next post -->
+    {{- partial "postnav.html" . -}}
+
     <!-- Disqus -->
     {{- $.Scratch.Set "isDisqus" true -}}
     {{ if not .Site.Config.Services.Disqus.Shortname }}

@@ -14,6 +14,7 @@ Forked from [Ezhil Theme](https://github.com/vividvilla/ezhil)
 - Callouts
 - Tags
 - Search
+- Older/newer post navigation
 - Auto Dark Mode(based on system theme)
 - Dark/Light Mode toggle
 - tl:dr; frontamatter
@@ -104,6 +105,15 @@ This include the ability to set your own callout emoji, title, and css style ele
 
 ```markdown
 {{< callout type="warning" text="This is a warning callout." >}}
+```
+
+### Post navigation
+
+Single posts show "Older" and "Newer" links below the content automatically. The
+same links can be placed anywhere in a post with the `postnav` shortcode:
+
+```markdown
+{{< postnav >}}
 ```
 
 ### Search
