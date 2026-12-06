@@ -665,6 +665,13 @@ svg {
   inset-block-start: 0;
   text-align: right;
   text-transform: uppercase;
+  /* Generic badge for any language without a specific rule below */
+  content: attr(data-lang);
+}
+
+/* No badge when Chroma couldn't identify the language */
+.highlight pre code[data-lang="fallback" i]::before {
+  content: none;
 }
 
 /* Language-specific badges */
@@ -746,6 +753,49 @@ svg {
 .highlight pre code[class*="language-markdown" i]::before {
   content: "markdown";
   background: #083fa1;
+  color: #ffffff;
+}
+
+.highlight pre code[class*="language-xml" i]::before {
+  content: "xml";
+  background: #005a9c;
+  color: #ffffff;
+}
+
+.highlight pre code[class*="language-hcl" i]::before,
+.highlight pre code[class*="language-terraform" i]::before {
+  content: "hcl";
+  background: #7b42bc;
+  color: #ffffff;
+}
+
+.highlight pre code[class*="language-toml" i]::before {
+  content: "toml";
+  background: #9c4121;
+  color: #ffffff;
+}
+
+.highlight pre code[class*="language-ini" i]::before {
+  content: "ini";
+  background: #6d6d6d;
+  color: #ffffff;
+}
+
+.highlight pre code[class*="language-groovy" i]::before {
+  content: "groovy";
+  background: #4298b8;
+  color: #ffffff;
+}
+
+.highlight pre code[class*="language-php" i]::before {
+  content: "php";
+  background: #777bb4;
+  color: #ffffff;
+}
+
+.highlight pre code[class*="language-gdscript" i]::before {
+  content: "gdscript";
+  background: #478cbf;
   color: #ffffff;
 }
 
