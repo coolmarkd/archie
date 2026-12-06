@@ -635,6 +635,13 @@ svg {
   -webkit-overflow-scrolling: touch;
   border-radius: var(--border-radius, 5px);
   overflow: hidden;
+  /* Spacing lives on the wrapper: with overflow:hidden the pre's margins
+     would stay inside it and show as a strip above/below the border. */
+  margin: 1em 0;
+}
+
+.highlight pre {
+  margin: 0;
 }
 /* Code language badges */
 .highlight pre code[class*="language-"] {
