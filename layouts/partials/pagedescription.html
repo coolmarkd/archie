@@ -1,7 +1,18 @@
 <div class="description">
-	{{ if isset .Params "description" }}
-	{{ .Description }}
-	{{ else }}
-	{{ .Summary }}&hellip;
-	{{ end }}
+	{{- if isset .Params "description" }}
+	{{ .Description | .Page.RenderString (dict "display" "block") }}
+	{{- else }}
+	{{- $summary := trim .Summary " \r\n" }}
+	{{- if not (findRE `<(p|div|ul|ol|h[1-6]|blockquote|pre|table|figure)\b` $summary 1) }}
+		{{- $summary = printf "<p>%s</p>" $summary }}
+	{{- end }}
+	{{- if .Truncated }}
+		{{- if strings.HasSuffix $summary "</p>" }}
+			{{- $summary = printf "%s&hellip;</p>" (strings.TrimSuffix "</p>" $summary) }}
+		{{- else }}
+			{{- $summary = printf "%s<p>&hellip;</p>" $summary }}
+		{{- end }}
+	{{- end }}
+	{{ $summary | safeHTML }}
+	{{- end }}
 </div>
